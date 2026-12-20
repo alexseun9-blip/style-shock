@@ -17,15 +17,15 @@ export default function RunwayModel({character,topColour,bottomColour,shoeColour
   const key=new THREE.DirectionalLight(0xffe0ee,3.1);key.position.set(-3,6,5);scene.add(key)
   const rim=new THREE.PointLight(0xf04b9d,22,12);rim.position.set(2,3, -2);scene.add(rim)
   const fill=new THREE.PointLight(0x9dbdff,8,10);fill.position.set(-3,2,3);scene.add(fill)
+  const shape=character.shape
+  const width=shape==='plus'?1.18:shape==='curvy'?1.08:shape==='athletic'?1.02:shape==='petite'?.88:1
+  const height=shape==='tall'?1.08:shape==='petite'?.94:1
   const group=new THREE.Group();group.scale.y=height;scene.add(group);rig.current=group
   const mat=(colour:string,roughness=.62)=>new THREE.MeshStandardMaterial({color:colour,roughness,metalness:.02})
   const skin=mat(character.skin),hair=mat(character.hair,.42),top=mat(topColour,.36),bottom=mat(bottomColour,.48),shoes=mat(shoeColour,.3),gold=mat('#d8b36a',.25),white=mat('#f7e8e8')
   materials.current={top,bottom,shoes}
   const sphere=(parent:THREE.Object3D,m:THREE.Material,pos:[number,number,number],scale:[number,number,number])=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),m);o.position.set(...pos);o.scale.set(...scale);o.castShadow=true;parent.add(o);return o}
   const cylinder=(parent:THREE.Object3D,m:THREE.Material,a:[number,number,number],b:[number,number,number],r1:number,r2:number)=>{const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),dir=end.clone().sub(start);const o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,dir.length(),24),m);o.position.copy(start.add(end).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());o.castShadow=true;parent.add(o);return o}
-  const shape=character.shape
-  const width=shape==='plus'?1.18:shape==='curvy'?1.08:shape==='athletic'?1.02:shape==='petite'?.88:1
-  const height=shape==='tall'?1.08:shape==='petite'?.94:1
   const body=sphere(group,skin,[0,2.04,0],[.43*width,.58,.25])
   body.scale.x=.43*width
   cylinder(group,skin,[0,2.42,0],[0,2.68,0],.13,.12)
