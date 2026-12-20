@@ -116,3 +116,66 @@
  .mode-card strong{font-size:20px}
  .mode-card small{font-size:13px}
 }
+
+/* Integrated runway artwork and refined mobile game home */
+.home-editorial{max-width:1040px;padding-bottom:18px}
+.home-topline{height:78px}
+.home-status-group,.home-tools{display:flex;align-items:center;gap:10px}
+.home-level{padding:10px 15px;gap:8px}
+.coin-plus{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#e50070;color:white;font-size:22px;font-weight:700;margin-left:8px}
+.level-pill{padding:11px 18px}.crown-mark{font-size:22px;color:#f4c85c}
+.settings-button{border:1px solid #ffffff35;background:#190d22b8}
+.home-stage{height:590px;margin:0 -4%;background:linear-gradient(115deg,#160817,#3b0d31 52%,#170817)}
+.home-hero-art{position:absolute;inset:0;overflow:hidden}
+.home-hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;filter:saturate(1.08)}
+.home-hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#160817b8 0%,#16081744 42%,transparent 78%),linear-gradient(0deg,#170817 0%,transparent 25%)}
+.home-brand-lockup{position:absolute;z-index:2;left:7%;top:20%;max-width:42%;text-shadow:0 5px 22px #130612}
+.brand-crown{display:block;color:#f06caf;font-size:46px;line-height:1;margin-left:35%}
+.home-wordmark{position:static;text-align:left;font-size:clamp(52px,8vw,96px);line-height:.8;letter-spacing:-5px;white-space:normal}
+.home-wordmark span{color:#fff}
+.home-brand-lockup small{display:block;margin-top:22px;color:#fff;font-size:11px;letter-spacing:4px}
+.home-brand-lockup small i{color:#f22b91;font-style:normal}
+.home-runway-lights{bottom:30px;z-index:2}
+.home-menu{margin-top:-110px;z-index:4}
+.battle-button{position:relative;width:min(640px,84%);margin:0 auto 30px;display:flex;min-height:76px;border-radius:50px;border:1px solid #ff7ab9;background:linear-gradient(100deg,#ff1688,#d90070);box-shadow:0 8px 30px #e0007050;font-size:clamp(17px,2.3vw,25px)}
+.daily-runway-card{overflow:hidden;border:1px solid #e878b366;background:linear-gradient(100deg,#210e25ed,#210e25c9 65%,#391334dd);min-height:150px}
+.daily-runway-card strong{font-style:italic}
+.daily-runway-card .daily-expiry{font-size:11px;color:#f5a5cf}
+.daily-art{position:absolute;right:9%;bottom:-24px;font-size:110px;color:#b2b8d8;opacity:.35;text-shadow:0 0 30px #a2b9ff}
+.home-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mode-card{position:relative;overflow:hidden;min-height:145px;border:1px solid #d86ca533;background:linear-gradient(145deg,#32142f,#1b1026)}
+.mode-card strong{font-size:clamp(13px,1.7vw,19px)}
+.mode-card small{font-size:12px;line-height:1.4}
+.mode-icon{font-size:31px}
+.home-bottom-nav{position:relative;display:flex;justify-content:space-around;align-items:center;margin:30px -5.5% 0;padding:15px 4% 10px;border:1px solid #e56cb555;border-radius:38px 38px 0 0;background:linear-gradient(110deg,#36132fef,#1d1129f5);box-shadow:0 -8px 28px #e0007015}
+.home-bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#f8eaf4;font-size:11px;min-width:54px}
+.home-bottom-nav button span{font-size:25px;line-height:1.2}
+.home-bottom-nav button.nav-active{color:#f36eb5;font-weight:900}
+.home-bottom-nav button:disabled{opacity:.48;cursor:default}
+@media(max-width:760px){
+ .home-editorial{padding-bottom:0}
+ .home-topline{height:70px}
+ .home-level{padding:8px 12px}.home-level b{font-size:19px}
+ .level-pill{padding:9px 12px}.home-tools{gap:7px}.settings-button{width:43px;height:43px}
+ .home-stage{height:540px;margin:0 -5.6%}
+ .home-hero-art img{object-position:54% 30%}
+ .home-hero-art:after{background:linear-gradient(90deg,#1608179c 0%,#16081725 55%,transparent 90%),linear-gradient(0deg,#170817 0%,transparent 25%)}
+ .home-brand-lockup{left:5%;top:20%;max-width:45%}
+ .brand-crown{font-size:34px}
+ .home-wordmark{font-size:clamp(43px,11vw,72px);letter-spacing:-3px}
+ .home-brand-lockup small{font-size:8px;letter-spacing:2px;margin-top:17px}
+ .home-menu{margin-top:-86px}
+ .battle-button{width:86%;min-height:72px;margin-bottom:20px}
+ .daily-runway-card{padding:20px 22px;min-height:160px}
+ .daily-runway-card strong{font-size:29px;max-width:75%}
+ .daily-runway-card small{max-width:72%;line-height:1.4}
+ .daily-art{right:3%;font-size:85px}
+ .home-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .mode-card{min-height:135px;padding:16px}
+ .mode-card:last-child{grid-column:1/-1;min-height:110px}
+ .mode-card strong{font-size:15px}
+ .mode-card small{font-size:11px}
+ .home-bottom-nav{margin:24px -5.6% 0;padding:13px 2% 10px}
+ .home-bottom-nav button{font-size:9px;min-width:0}
+ .home-bottom-nav button span{font-size:23px}
+}

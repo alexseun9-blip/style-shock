@@ -114,23 +114,30 @@ export default function App() {
     <header className="topbar"><a className="brand" onClick={()=>setScreen('home')}>STYLE<span>SHOCK</span><b>!</b></a><div className="top-meta"><span className="coin-pill"><Coins size={16}/> {coins} <small>STYLE COINS</small></span><button className="avatar">Z</button></div></header>
     {screen==='home' && <section className="home home-editorial">
       <div className="home-topline">
-        <div className="home-level"><span className="coin-gem">●</span><b>{coins}</b><span>LEVEL 1</span></div>
-        <button className="settings-button" aria-label="Settings" title="Settings">⚙</button>
+        <div className="home-status-group"><div className="home-level"><span className="coin-gem">●</span><b>{coins}</b><span className="coin-plus">+</span></div><div className="home-level level-pill"><span className="crown-mark">♛</span><span>LEVEL 1</span></div></div>
+        <div className="home-tools"><button className="settings-button" aria-label="Notifications" title="Notifications">♧</button><button className="settings-button" aria-label="Settings" title="Settings">⚙</button></div>
       </div>
       <div className="home-stage">
-        <div className="home-spotlight"/>
+        <div className="home-hero-art"><img src="/style-shock/assets/runway-hero.webp" alt="STYLE SHOCK runway fashion model"/></div>
+        <div className="home-brand-lockup"><span className="brand-crown">♕</span><div className="home-wordmark">STYLE<br/>SHOCK<span>!</span></div><small>STYLE <i>•</i> REMIX <i>•</i> SLAY</small></div>
         <div className="home-runway-lights"><i/><i/><i/><i/><i/><i/><i/></div>
-        <div className="hero-model editorial-model"><div className="model-hair"/><div className="model-head"><div className="eye e1"/><div className="eye e2"/><div className="mouth"/></div><div className="neck"/><div className="model-top"><span>✦</span></div><div className="model-arms"/><div className="model-skirt"/><div className="model-legs"><i/><i/></div><div className="model-shoes"><i/><i/></div></div>
-        <div className="home-wordmark">STYLE SHOCK<span>!</span></div>
       </div>
       <div className="home-menu">
         <button className="primary battle-button" onClick={openCharacters}><span>▶</span> PLAY STYLE BATTLE</button>
-        <button className="daily-runway-card" onClick={openCharacters}><span className="card-kicker">DAILY RUNWAY</span><strong>{briefs[0].title}</strong><small>✦ &nbsp; TODAY’S STYLE CHALLENGE</small><span className="card-arrow">›</span></button>
+        <button className="daily-runway-card" onClick={openCharacters}><span className="card-kicker">DAILY RUNWAY</span><strong>Futuristic Elegance</strong><small>Style a bold, modern look with a futuristic twist.</small><span className="daily-expiry">◷ &nbsp; TODAY’S CHALLENGE</span><span className="card-arrow">›</span><span className="daily-art" aria-hidden="true">✦</span></button>
         <div className="home-mode-grid">
-          <button className="mode-card" onClick={openCharacters}><span className="mode-icon">✧</span><strong>NO RULES</strong><small>No timer, just style</small></button>
-          <button className="mode-card" onClick={()=>setScreen('reveal')}><span className="mode-icon">▧</span><strong>MY LOOKS</strong><small>Saved looks coming soon</small></button>
+          <button className="mode-card" onClick={openCharacters}><span className="mode-icon">♧</span><strong>CHARACTER STUDIO</strong><small>Choose & customise your model</small></button>
+          <button className="mode-card" onClick={start}><span className="mode-icon">♜</span><strong>WARDROBE</strong><small>Explore outfits, shoes & accessories</small></button>
+          <button className="mode-card" onClick={()=>setScreen('reveal')}><span className="mode-icon">▧</span><strong>MY LOOKS</strong><small>Your saved styles & collections</small></button>
         </div>
       </div>
+      <nav className="home-bottom-nav" aria-label="Main navigation">
+        <button className="nav-active" onClick={()=>setScreen('home')}><span>⌂</span>Home</button>
+        <button onClick={openCharacters}><span>♜</span>Challenges</button>
+        <button onClick={start}><span>♧</span>Wardrobe</button>
+        <button disabled title="Saved looks will be added in a later update"><span>▧</span>My Looks</button>
+        <button disabled title="The Style Shop is coming soon"><span>♧</span>Shop</button>
+      </nav>
     </section>}
     {screen==='characters' && <section className="character-screen">
       <div className="character-heading"><div className="eyebrow"><Sparkles size={15}/> CHOOSE YOUR RUNWAY ICON</div><h1>WHO’S THE <em>MAIN CHARACTER?</em></h1><p>Every look starts with a personality. Pick the character you want to style.</p></div>
