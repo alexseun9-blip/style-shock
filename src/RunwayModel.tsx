@@ -12,12 +12,12 @@ export default function RunwayModel({character,topColour,bottomColour,shoeColour
   const root=host.current;if(!root)return
   const scene=new THREE.Scene();scene.background=null
   const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,2.15,8.8);camera.lookAt(0,1.95,0)
-  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;root.appendChild(renderer.domElement)
+  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});const mobile=window.matchMedia('(max-width: 760px)').matches;renderer.setPixelRatio(Math.min(window.devicePixelRatio,mobile?2:2.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;root.appendChild(renderer.domElement)
   scene.add(new THREE.HemisphereLight(0xffe8f2,0x261426,2))
   const key=new THREE.DirectionalLight(0xffe0ee,3.1);key.position.set(-3,6,5);scene.add(key)
   const rim=new THREE.PointLight(0xf04b9d,22,12);rim.position.set(2,3, -2);scene.add(rim)
   const fill=new THREE.PointLight(0x9dbdff,8,10);fill.position.set(-3,2,3);scene.add(fill)
-  const group=new THREE.Group();scene.add(group);rig.current=group
+  const group=new THREE.Group();group.scale.y=height;scene.add(group);rig.current=group
   const mat=(colour:string,roughness=.62)=>new THREE.MeshStandardMaterial({color:colour,roughness,metalness:.02})
   const skin=mat(character.skin),hair=mat(character.hair,.42),top=mat(topColour,.36),bottom=mat(bottomColour,.48),shoes=mat(shoeColour,.3),gold=mat('#d8b36a',.25),white=mat('#f7e8e8')
   materials.current={top,bottom,shoes}
@@ -63,8 +63,8 @@ export default function RunwayModel({character,topColour,bottomColour,shoeColour
   renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.addEventListener('pointermove',move);renderer.domElement.addEventListener('pointerup',up);renderer.domElement.addEventListener('pointercancel',up)
   const resize=()=>{const w=Math.max(root.clientWidth,1),h=Math.max(root.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
   const observer=new ResizeObserver(resize);observer.observe(root);resize()
-  let frame=0;const animate=()=>{frame=requestAnimationFrame(animate);if(!dragging)group.rotation.y+=(rotation-group.rotation.y)*.025;renderer.render(scene,camera)};animate()
-  return()=>{cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up);renderer.domElement.removeEventListener('pointercancel',up);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});renderer.dispose();root.removeChild(renderer.domElement);rig.current=null}
+  let frame=0;let visible=true;const draw=()=>{if(!visible)return;if(!dragging)group.rotation.y+=(rotation-group.rotation.y)*.025;renderer.render(scene,camera)};const animate=()=>{frame=requestAnimationFrame(animate);draw()};const visibility=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;if(visible)draw()});visibility.observe(root);animate()
+  return()=>{cancelAnimationFrame(frame);visibility.disconnect();observer.disconnect();renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up);renderer.domElement.removeEventListener('pointercancel',up);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});renderer.dispose();root.removeChild(renderer.domElement);rig.current=null}
  },[character.id,character.skin,character.hair,character.shape])
  useEffect(()=>{if(!materials.current)return;materials.current.top.color.set(topColour);materials.current.bottom.color.set(bottomColour);materials.current.shoes.color.set(shoeColour)},[topColour,bottomColour,shoeColour])
  return <div className="runway-model-wrap"><div className="model-drag-hint">↔ DRAG TO ROTATE</div><div className="model-accessory">{accessory}</div><div className="runway-model-canvas" ref={host}/></div>
