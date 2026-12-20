@@ -71,3 +71,48 @@
 .face-tola:before,.face-tola:after{height:3px;width:10px}
 .face-nadia:before,.face-nadia:after{height:2px;width:7px}
 @media(max-width:760px){.character-portrait{height:160px}}
+
+
+/* Premium fashion-editorial home direction */
+.home-editorial{display:block;min-height:0;padding:0 0 56px;max-width:980px;margin:0 auto}
+.home-topline{height:76px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.home-level{display:flex;align-items:center;gap:12px;padding:13px 22px;border-radius:40px;background:#170b1dce;border:1px solid #ffffff12;box-shadow:0 12px 35px #0003}
+.home-level b{font-size:22px;color:#fff}.home-level span:last-child{font-size:16px;color:#c7b3ce;font-weight:700;margin-left:8px}
+.coin-gem{color:#f7c84f;font-size:27px;text-shadow:0 0 0 3px #9e6b22}
+.settings-button{width:52px;height:52px;border:0;border-radius:50%;background:#190d22d9;color:#fff;font-size:27px}
+.home-stage{height:540px;position:relative;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 5%,#a32e70 0%,#58183f 34%,#260d2b 69%,#170b1d 100%);margin:0 -5.8%}
+.home-spotlight{position:absolute;top:-90px;left:50%;transform:translateX(-50%);width:390px;height:650px;background:linear-gradient(180deg,#ff9aca66,#ee72ad18 54%,transparent);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(17px)}
+.editorial-model{position:absolute;top:32px;transform:scale(1.17);transform-origin:top center;filter:drop-shadow(0 20px 30px #08030b99)}
+.editorial-model .model-top{background:linear-gradient(135deg,#f7eee9,#d9c7c4);color:#fff}
+.editorial-model .model-skirt{background:linear-gradient(120deg,#e8d9d2,#b9a5a5)}
+.editorial-model .model-shoes i{background:#f5e9e4}
+.home-runway-lights{position:absolute;bottom:106px;left:0;right:0;display:flex;justify-content:space-around;opacity:.45}
+.home-runway-lights i{width:5px;height:5px;border-radius:50%;background:#f6c7dc;box-shadow:0 0 12px 4px #f6c7dc}
+.home-wordmark{position:absolute;bottom:25px;left:0;right:0;text-align:center;font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:clamp(52px,10vw,108px);letter-spacing:-5px;line-height:.95;color:#fff;text-shadow:0 5px 22px #10051088;white-space:nowrap}
+.home-wordmark span{color:#f5c8dc}
+.home-menu{position:relative;z-index:2;margin-top:25px}
+.battle-button{width:100%;min-height:82px;justify-content:center;border-radius:18px;background:#e50070;color:#fff;font-size:clamp(16px,2.5vw,25px);letter-spacing:0;box-shadow:0 12px 30px #d0006330}
+.battle-button:hover{background:#f51b86}
+.battle-button span{font-size:19px}
+.daily-runway-card{position:relative;width:100%;margin-top:20px;text-align:left;padding:25px 30px;border:1px solid #ffffff08;border-radius:28px;background:linear-gradient(125deg,#2a1634,#211128);color:#fff;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.card-kicker{font-size:15px;font-weight:800;color:#f06eae}
+.daily-runway-card strong{font-family:'Playfair Display',serif;font-size:clamp(27px,4vw,42px);font-weight:600}
+.daily-runway-card small{color:#b9a8c1;font-size:10px;letter-spacing:1.5px}
+.card-arrow{position:absolute;right:28px;top:50%;transform:translateY(-50%);font-size:38px;color:#c9a9c6}
+.home-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.mode-card{min-height:170px;border:1px solid #ffffff08;border-radius:28px;background:linear-gradient(145deg,#28152f,#1c1024);color:#fff;text-align:left;padding:23px 27px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.mode-icon{font-size:34px;color:#f16eb0;margin-bottom:8px}
+.mode-card strong{font-size:23px;letter-spacing:-.5px}
+.mode-card small{font-size:15px;color:#b8a8c0}
+@media(max-width:760px){
+ .home-editorial{padding-bottom:35px}
+ .home-topline{height:70px}
+ .home-stage{height:500px;margin:0 -5.6%}
+ .editorial-model{top:28px;transform:scale(1.08)}
+ .home-wordmark{font-size:clamp(48px,11vw,78px);letter-spacing:-3px;bottom:25px}
+ .battle-button{min-height:76px;border-radius:17px}
+ .daily-runway-card{padding:22px 24px;min-height:145px}
+ .mode-card{min-height:155px;padding:20px}
+ .mode-card strong{font-size:20px}
+ .mode-card small{font-size:13px}
+}
