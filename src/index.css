@@ -47,3 +47,27 @@
 .reveal-doll.body-plus .doll-body,.reveal-doll.body-plus .doll-bottom{transform:scaleX(1.24)}
 .reveal-doll.body-tall{transform:scaleY(1.08);transform-origin:center bottom}
 @media(max-width:760px){.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.character-portrait{height:160px}.character-screen{padding-top:35px}.character-info b{font-size:20px}.character-footer{gap:10px}.character-footer .primary{font-size:10px;padding:13px}}
+
+
+/* Distinct character identities: hairstyle silhouettes and facial details */
+.character-portrait .portrait-hair,.doll-hair{transition:all .2s ease}
+.hair-zara .portrait-hair,.doll-hair.hair-zara{border-radius:48% 48% 38% 38%;height:88px}
+.hair-zara .portrait-hair:before,.doll-hair.hair-zara:before{content:"";position:absolute;width:48px;height:43px;left:19px;top:-17px;border-radius:50%;background:inherit;box-shadow:-23px 13px 0 -5px currentColor,23px 13px 0 -5px currentColor}
+.hair-kemi .portrait-hair,.doll-hair.hair-kemi{height:73px;border-radius:48% 48% 30% 30%;clip-path:polygon(0 25%,12% 0,88% 0,100% 25%,91% 100%,9% 100%)}
+.hair-elena .portrait-hair,.doll-hair.hair-elena{height:105px;width:96px;margin-left:-5px;border-radius:48% 48% 35% 35%}
+.hair-elena .portrait-hair:after,.doll-hair.hair-elena:after{content:"";position:absolute;left:-5px;top:45px;width:18px;height:67px;border-radius:0 0 15px 15px;background:inherit}
+.hair-amara .portrait-hair,.doll-hair.hair-amara{height:100px;width:102px;margin-left:-8px;border-radius:48% 48% 42% 42%;box-shadow:0 -5px 0 5px #ffffff08}
+.hair-amara .portrait-hair:before,.doll-hair.hair-amara:before{content:"";position:absolute;inset:-7px -6px 8px;border:8px dotted currentColor;border-radius:50%}
+.hair-tola .portrait-hair,.doll-hair.hair-tola{height:94px;width:100px;margin-left:-7px;border-radius:50% 50% 38% 38%}
+.hair-tola .portrait-hair:before,.doll-hair.hair-tola:before{content:"";position:absolute;left:-8px;right:-8px;top:24px;height:28px;border-radius:50%;background:inherit;box-shadow:0 12px 0 -3px currentColor}
+.hair-nadia .portrait-hair,.doll-hair.hair-nadia{height:112px;width:82px;border-radius:48% 48% 35% 35%}
+.hair-nadia .portrait-hair:after,.doll-hair.hair-nadia:after{content:"";position:absolute;right:-12px;top:42px;width:20px;height:83px;border-radius:0 0 14px 14px;background:inherit}
+.portrait-face:before,.doll-face:before{content:"";position:absolute;top:43px;left:11px;width:8px;height:2px;border-radius:50%;background:#40232a}
+.portrait-face:after,.doll-face:after{content:"";position:absolute;top:43px;right:11px;width:8px;height:2px;border-radius:50%;background:#40232a}
+.face-zara:before,.face-zara:after{height:4px}
+.face-kemi:before,.face-kemi:after{height:2px;width:10px}
+.face-elena:before,.face-elena:after{height:2px}
+.face-amara:before,.face-amara:after{height:4px;width:9px}
+.face-tola:before,.face-tola:after{height:3px;width:10px}
+.face-nadia:before,.face-nadia:after{height:2px;width:7px}
+@media(max-width:760px){.character-portrait{height:160px}}
