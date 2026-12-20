@@ -30,6 +30,12 @@ const remixes = [
   {title:'VIP DETOUR!',desc:'The venue changed. Make the outfit work for a night out.',rule:'Add one accessory',ban:'accessory'}
 ]
 const categories = ['all','top','bottom','shoes','accessory'] as const
+const isRestricted = (piece:Piece, remix:(typeof remixes)[number]|null) => {
+  if(!remix) return false
+  if(remix.ban==='shoes') return piece.id==='shoe1'
+  if(remix.ban==='pink') return ['#d9a6bd','#d98eaa','#bd6685','#d38c9f'].includes(piece.colour)
+  return false
+}
 export default function App() {
   const [screen,setScreen] = useState<'home'|'studio'|'reveal'>('home')
   const [briefIndex,setBriefIndex] = useState(0)
@@ -41,6 +47,8 @@ export default function App() {
   const brief = briefs[briefIndex]
   const selected = Object.values(outfit)
   const visible = wardrobe.filter(p => tab==='all'||p.type===tab)
+  const remixComplete = !remix || (remix.ban==='accessory' ? Boolean(outfit.accessory) : remix.ban==='shoes' ? outfit.shoes?.id!=='shoe1' : !selected.some(p=>isRestricted(p,remix)))
+  const remixStatus = !remix ? 'No surprise rule active yet. Tap Fashion Remix when you are ready.' : remixComplete ? 'Challenge satisfied — your outfit follows the Remix rule.' : remix.ban==='accessory' ? 'Add an accessory to complete this Remix.' : 'Change the restricted piece to satisfy this Remix.'
   const scoreBreakdown = useMemo(()=>{
     const tags=selected.flatMap(p=>p.tags)
     const theme = Math.min(25, 10 + (tags.includes(brief.theme)?10:0) + (outfit.top && outfit.bottom?5:0))
@@ -102,9 +110,9 @@ export default function App() {
     {screen==='studio' && <section className="studio">
       <div className="studio-head"><div><div className="eyebrow">ROUND 01 / THE STYLE STUDIO</div><h2>MAKE IT A <em>LOOK.</em></h2></div><div className="timer"><Clock3 size={17}/><b>{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</b></div></div>
       <div className="challenge-strip"><div><span className="challenge-label">YOUR BRIEF</span><h3>{brief.title}</h3><p>{brief.desc}</p></div><button className="outline-button" onClick={doRemix}><WandSparkles size={16}/> FASHION REMIX</button></div>
-      {remix&&<div className="remix-alert"><Sparkles size={19}/><div><b>{remix.title}</b><span>{remix.desc} <strong>{remix.rule}</strong></span></div><button onClick={()=>setRemix(null)}>×</button></div>}
+      {remix&&<div className="remix-alert"><Sparkles size={19}/><div><b>{remix.title}</b><span>{remix.desc} <strong>{remix.rule}</strong></span><small className={remixComplete?'remix-status-good':'remix-status-live'}>{remixComplete?'✓ RULE FOLLOWED':'ADAPT YOUR OUTFIT TO CONTINUE'}</small></div></div>}
       <div className="studio-grid">
-        <div className="wardrobe-panel"><div className="panel-head"><div><span className="eyebrow">THE WARDROBE</span><h3>Pick your pieces</h3></div><span className="piece-count">{selected.length}/4 SELECTED</span></div><div className="tabs">{categories.map(c=><button key={c} className={tab===c?'active':''} onClick={()=>setTab(c)}>{c==='all'?'ALL':c.toUpperCase()}</button>)}</div><div className="pieces">{visible.map(p=><button key={p.id} className={'piece '+(outfit[p.type]?.id===p.id?'picked':'')} onClick={()=>choose(p)}><span className="piece-art" style={{background:p.colour}}>{p.emoji}</span><span>{p.name}</span>{outfit[p.type]?.id===p.id&&<Check size={15}/>}</button>)}</div><div className="wardrobe-tip"><Sparkles size={14}/> Mix pieces to make it yours. Tap again to remove.</div></div>
+        <div className="wardrobe-panel"><div className="panel-head"><div><span className="eyebrow">THE WARDROBE</span><h3>Pick your pieces</h3></div><span className="piece-count">{selected.length}/4 SELECTED</span></div><div className="tabs">{categories.map(c=><button key={c} className={tab===c?'active':''} onClick={()=>setTab(c)}>{c==='all'?'ALL':c.toUpperCase()}</button>)}</div><div className="pieces">{visible.map(p=>{const blocked=isRestricted(p,remix);return <button key={p.id} disabled={blocked} title={blocked?'Unavailable during this Fashion Remix':p.name} className={'piece '+(outfit[p.type]?.id===p.id?'picked':'')+(blocked?' restricted':'')} onClick={()=>choose(p)}><span className="piece-art" style={{background:p.colour}}>{p.emoji}</span><span>{p.name}</span>{blocked?<span className="blocked-label">NOT ALLOWED</span>:outfit[p.type]?.id===p.id&&<Check size={15}/>}</button>})}</div><div className={'wardrobe-tip '+(remix?(remixComplete?'remix-good':'remix-live'):'')}><Sparkles size={14}/> {remixStatus}</div></div>
         <div className="fitting-panel"><div className="fitting-top"><span className="eyebrow">THE FITTING ROOM</span><span className="look-status">LIVE PREVIEW</span></div><div className="doll-stage"><div className="stage-glow"/><div className="doll"><div className="doll-hair"/><div className="doll-face"><i/><i/><b/></div><div className="doll-neck"/><div className="doll-body" style={{background:outfit.top?.colour||'#b76f52'}}><span>{outfit.top?.emoji||'+'}</span></div><div className="doll-arms"/><div className="doll-bottom" style={{background:outfit.bottom?.colour||'#29263a'}}><span>{outfit.bottom?.emoji||'+'}</span></div><div className="doll-leg left"/><div className="doll-leg right"/><div className="doll-foot left"/><div className="doll-foot right"/></div><div className="doll-accessories">{outfit.accessory?.emoji||'✧'}<small>{outfit.shoes?.emoji||' '}</small></div><div className="stage-floor"/></div><div className="fitting-summary"><div><span>YOUR LOOK</span><b>{selected.length?selected.map(p=>p.name).join(' + '):'A blank canvas'}</b></div><button className="clear-button" onClick={()=>setOutfit({})}><RotateCcw size={14}/> RESET</button></div><button className="primary reveal-button" onClick={finish}>REVEAL MY LOOK <ArrowRight size={17}/></button></div>
       </div>
     </section>}
