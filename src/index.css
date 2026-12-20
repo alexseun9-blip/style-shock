@@ -179,3 +179,11 @@
  .home-bottom-nav button{font-size:9px;min-width:0}
  .home-bottom-nav button span{font-size:23px}
 }
+
+/* Interactive Three.js runway fitting model */
+.runway-model-wrap{position:absolute;inset:0;z-index:2;overflow:hidden;touch-action:pan-y}
+.runway-model-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.runway-model-canvas:active{cursor:grabbing}
+.runway-model-canvas canvas{display:block;width:100%;height:100%}
+.model-drag-hint{position:absolute;z-index:4;left:50%;bottom:17px;transform:translateX(-50%);font-size:9px;letter-spacing:1.8px;color:#f4c9df;background:#170b1dcc;padding:8px 13px;border:1px solid #f4a6d433;border-radius:30px;white-space:nowrap}
+.model-accessory{position:absolute;z-index:4;right:14%;top:23%;font-size:25px;filter:drop-shadow(0 3px 6px #0008);pointer-events:none}
