@@ -112,11 +112,25 @@ export default function App() {
   }
   return <main className="app-shell">
     <header className="topbar"><a className="brand" onClick={()=>setScreen('home')}>STYLE<span>SHOCK</span><b>!</b></a><div className="top-meta"><span className="coin-pill"><Coins size={16}/> {coins} <small>STYLE COINS</small></span><button className="avatar">Z</button></div></header>
-    {screen==='home' && <section className="home">
-      <div className="hero-copy"><div className="eyebrow"><Sparkles size={15}/> THE FASHION ARCADE</div><h1>DON’T JUST<br/><em>GET DRESSED.</em><br/>GET NOTICED.</h1><p>Build the look. Beat the twist. Own the runway.</p><button className="primary big" onClick={openCharacters}>PLAY NOW <ArrowRight size={18}/></button><div className="micro-note"><span className="live-dot"/> YOUR NEXT LOOK IS WAITING</div></div>
-      <div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="spark s1">✦</div><div className="spark s2">✧</div><div className="spark s3">✦</div><div className="hero-model"><div className="model-hair"/><div className="model-head"><div className="eye e1"/><div className="eye e2"/><div className="mouth"/></div><div className="neck"/><div className="model-top"><span>✦</span></div><div className="model-arms"/><div className="model-skirt"/><div className="model-legs"><i/><i/></div><div className="model-shoes"><i/><i/></div></div><div className="sticker sticker-left">SERVE<br/>LOOKS.</div><div className="sticker sticker-right">100%<br/><b>YOU</b></div><div className="hero-caption">THE LOOK IS YOURS TO CREATE <span>↗</span></div></div>
-      <div className="home-bottom"><div><strong>01</strong><span>CREATE</span><small>Build your look</small></div><div><strong>02</strong><span>REMIX</span><small>Expect the unexpected</small></div><div><strong>03</strong><span>REVEAL</span><small>Own the runway</small></div></div>
-      <div className="brief-panel"><div><div className="eyebrow">TODAY’S STYLE CHALLENGE</div><h3>{briefs[0].title}</h3><p>{briefs[0].desc}</p></div><button className="text-button" onClick={openCharacters}>TAKE THE CHALLENGE <ChevronRight size={16}/></button></div>
+    {screen==='home' && <section className="home home-editorial">
+      <div className="home-topline">
+        <div className="home-level"><span className="coin-gem">●</span><b>{coins}</b><span>LEVEL 1</span></div>
+        <button className="settings-button" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+      <div className="home-stage">
+        <div className="home-spotlight"/>
+        <div className="home-runway-lights"><i/><i/><i/><i/><i/><i/><i/></div>
+        <div className="hero-model editorial-model"><div className="model-hair"/><div className="model-head"><div className="eye e1"/><div className="eye e2"/><div className="mouth"/></div><div className="neck"/><div className="model-top"><span>✦</span></div><div className="model-arms"/><div className="model-skirt"/><div className="model-legs"><i/><i/></div><div className="model-shoes"><i/><i/></div></div>
+        <div className="home-wordmark">STYLE SHOCK<span>!</span></div>
+      </div>
+      <div className="home-menu">
+        <button className="primary battle-button" onClick={openCharacters}><span>▶</span> PLAY STYLE BATTLE</button>
+        <button className="daily-runway-card" onClick={openCharacters}><span className="card-kicker">DAILY RUNWAY</span><strong>{briefs[0].title}</strong><small>✦ &nbsp; TODAY’S STYLE CHALLENGE</small><span className="card-arrow">›</span></button>
+        <div className="home-mode-grid">
+          <button className="mode-card" onClick={openCharacters}><span className="mode-icon">✧</span><strong>NO RULES</strong><small>No timer, just style</small></button>
+          <button className="mode-card" onClick={()=>setScreen('reveal')}><span className="mode-icon">▧</span><strong>MY LOOKS</strong><small>Saved looks coming soon</small></button>
+        </div>
+      </div>
     </section>}
     {screen==='characters' && <section className="character-screen">
       <div className="character-heading"><div className="eyebrow"><Sparkles size={15}/> CHOOSE YOUR RUNWAY ICON</div><h1>WHO’S THE <em>MAIN CHARACTER?</em></h1><p>Every look starts with a personality. Pick the character you want to style.</p></div>
