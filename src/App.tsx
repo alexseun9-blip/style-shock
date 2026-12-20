@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Sparkles, Clock3, Coins, Crown, RotateCcw, Shirt, WandSparkles, Trophy, Check, ChevronRight } from 'lucide-react'
 
 type Piece = { id: string; name: string; type: 'top'|'bottom'|'shoes'|'accessory'; emoji: string; colour: string; tags: string[] }
@@ -41,21 +41,56 @@ export default function App() {
   const brief = briefs[briefIndex]
   const selected = Object.values(outfit)
   const visible = wardrobe.filter(p => tab==='all'||p.type===tab)
-  const score = useMemo(()=>{
-    let n=55
-    if(outfit.top)n+=10
-    if(outfit.bottom)n+=10
-    if(outfit.shoes)n+=8
-    if(outfit.accessory)n+=6
+  const scoreBreakdown = useMemo(()=>{
     const tags=selected.flatMap(p=>p.tags)
-    if(tags.includes(brief.theme))n+=8
-    if(remix && (remix.ban==='accessory'?!!outfit.accessory:remix.ban==='shoes'?!outfit.shoes:!selected.some(p=>p.colour==='#d9a6bd'||p.colour==='#d98eaa')))n+=3
-    return Math.min(100,n)
+    const theme = Math.min(25, 10 + (tags.includes(brief.theme)?10:0) + (outfit.top && outfit.bottom?5:0))
+    const colours = Math.min(20, 8 + Math.min(3, new Set(selected.map(p=>p.colour)).size)*4)
+    const composition = Math.min(20, (outfit.top?7:0)+(outfit.bottom?7:0)+(outfit.shoes?3:0)+(outfit.accessory?3:0))
+    const creativity = Math.min(15, 5 + selected.length*2 + (new Set(tags).size>=5?4:0))
+    let remixPoints = 12
+    if(remix?.ban==='shoes') remixPoints = outfit.shoes?.id==='shoe1'?0:20
+    if(remix?.ban==='pink') remixPoints = selected.some(p=>p.colour==='#d9a6bd'||p.colour==='#d98eaa'||p.colour==='#bd6685'||p.colour==='#d38c9f')?0:20
+    if(remix?.ban==='accessory') remixPoints = outfit.accessory?20:0
+    return {theme, colours, composition, creativity, remix:remixPoints}
   },[outfit,brief.theme,remix,selected])
+  const score = scoreBreakdown.theme+scoreBreakdown.colours+scoreBreakdown.composition+scoreBreakdown.creativity+scoreBreakdown.remix
+  const rewardClaimed = useRef(false)
+  useEffect(()=>{
+    if(screen!=='studio') return
+    const timer = window.setInterval(()=>{
+      setSeconds(current=>{
+        if(current<=1){
+          window.clearInterval(timer)
+          if(!rewardClaimed.current){
+            rewardClaimed.current=true
+            setCoins(total=>total+Math.max(10,Math.round(score/5)))
+            setScreen('reveal')
+          }
+          return 0
+        }
+        return current-1
+      })
+    },1000)
+    return ()=>window.clearInterval(timer)
+  },[screen,score])
   const choose = (p:Piece) => setOutfit(prev=>({...prev,[p.type]:prev[p.type]?.id===p.id?undefined as never:p}))
-  const start = () => {setOutfit({});setRemix(null);setSeconds(75);setScreen('studio')}
-  const doRemix = () => setRemix(remixes[Math.floor(Math.random()*remixes.length)])
-  const finish = () => {setCoins(c=>c+Math.max(10,Math.round(score/5)));setScreen('reveal')}
+  const start = () => {rewardClaimed.current=false;setOutfit({});setRemix(null);setSeconds(75);setBriefIndex(i=>(i+1)%briefs.length);setScreen('studio')}
+  const doRemix = () => {
+    const next=remixes[Math.floor(Math.random()*remixes.length)]
+    setRemix(next)
+    setOutfit(current=>{
+      const updated={...current}
+      if(next.ban==='shoes' && updated.shoes?.id==='shoe1') delete updated.shoes
+      if(next.ban==='pink') Object.keys(updated).forEach(key=>{if(['#d9a6bd','#d98eaa','#bd6685','#d38c9f'].includes(updated[key].colour)) delete updated[key]})
+      return updated
+    })
+  }
+  const finish = () => {
+    if(screen!=='studio'||rewardClaimed.current)return
+    rewardClaimed.current=true
+    setCoins(c=>c+Math.max(10,Math.round(score/5)))
+    setScreen('reveal')
+  }
   return <main className="app-shell">
     <header className="topbar"><a className="brand" onClick={()=>setScreen('home')}>STYLE<span>SHOCK</span><b>!</b></a><div className="top-meta"><span className="coin-pill"><Coins size={16}/> {coins} <small>STYLE COINS</small></span><button className="avatar">Z</button></div></header>
     {screen==='home' && <section className="home">
@@ -73,7 +108,7 @@ export default function App() {
         <div className="fitting-panel"><div className="fitting-top"><span className="eyebrow">THE FITTING ROOM</span><span className="look-status">LIVE PREVIEW</span></div><div className="doll-stage"><div className="stage-glow"/><div className="doll"><div className="doll-hair"/><div className="doll-face"><i/><i/><b/></div><div className="doll-neck"/><div className="doll-body" style={{background:outfit.top?.colour||'#b76f52'}}><span>{outfit.top?.emoji||'+'}</span></div><div className="doll-arms"/><div className="doll-bottom" style={{background:outfit.bottom?.colour||'#29263a'}}><span>{outfit.bottom?.emoji||'+'}</span></div><div className="doll-leg left"/><div className="doll-leg right"/><div className="doll-foot left"/><div className="doll-foot right"/></div><div className="doll-accessories">{outfit.accessory?.emoji||'✧'}<small>{outfit.shoes?.emoji||' '}</small></div><div className="stage-floor"/></div><div className="fitting-summary"><div><span>YOUR LOOK</span><b>{selected.length?selected.map(p=>p.name).join(' + '):'A blank canvas'}</b></div><button className="clear-button" onClick={()=>setOutfit({})}><RotateCcw size={14}/> RESET</button></div><button className="primary reveal-button" onClick={finish}>REVEAL MY LOOK <ArrowRight size={17}/></button></div>
       </div>
     </section>}
-    {screen==='reveal' && <section className="reveal-screen"><div className="eyebrow"><Trophy size={15}/> THE RUNWAY REVEAL</div><h1>THAT’S A <em>LOOK.</em></h1><p className="reveal-sub">The runway has spoken. Here's how you did.</p><div className="reveal-card"><div className="reveal-doll"><div className="doll-hair"/><div className="doll-face"><i/><i/><b/></div><div className="doll-neck"/><div className="doll-body" style={{background:outfit.top?.colour||'#b76f52'}}/><div className="doll-arms"/><div className="doll-bottom" style={{background:outfit.bottom?.colour||'#29263a'}}/><div className="doll-leg left"/><div className="doll-leg right"/><div className="doll-foot left"/><div className="doll-foot right"/></div><div className="score-side"><span className="eyebrow">YOUR STYLE SCORE</span><div className="score-number">{score}<small>/100</small></div><div className="score-track"><i style={{width:score+'%'}}/></div><div className="score-line"><span>Theme interpretation</span><b>{outfit.top&&outfit.bottom?22:15}/25</b></div><div className="score-line"><span>Colour coordination</span><b>{selected.length>=3?18:12}/20</b></div><div className="score-line"><span>Outfit composition</span><b>{selected.length>=3?18:10}/20</b></div><div className="score-line"><span>Creativity</span><b>{selected.length>=4?14:9}/15</b></div><div className="score-line"><span>Remix adaptation</span><b>{remix?18:12}/20</b></div><div className="coin-earned"><Coins size={17}/> +{Math.max(10,Math.round(score/5))} STYLE COINS EARNED</div></div></div><div className="reveal-actions"><button className="outline-button" onClick={()=>setScreen('home')}>BACK TO HOME</button><button className="primary" onClick={start}>PLAY AGAIN <ArrowRight size={17}/></button></div></section>}
+    {screen==='reveal' && <section className="reveal-screen"><div className="eyebrow"><Trophy size={15}/> THE RUNWAY REVEAL</div><h1>THAT’S A <em>LOOK.</em></h1><p className="reveal-sub">The runway has spoken. Here's how you did.</p><div className="reveal-card"><div className="reveal-doll"><div className="doll-hair"/><div className="doll-face"><i/><i/><b/></div><div className="doll-neck"/><div className="doll-body" style={{background:outfit.top?.colour||'#b76f52'}}/><div className="doll-arms"/><div className="doll-bottom" style={{background:outfit.bottom?.colour||'#29263a'}}/><div className="doll-leg left"/><div className="doll-leg right"/><div className="doll-foot left"/><div className="doll-foot right"/></div><div className="score-side"><span className="eyebrow">YOUR STYLE SCORE</span><div className="score-number">{score}<small>/100</small></div><div className="score-track"><i style={{width:score+'%'}}/></div><div className="score-line"><span>Theme interpretation</span><b>{scoreBreakdown.theme}/25</b></div><div className="score-line"><span>Colour coordination</span><b>{scoreBreakdown.colours}/20</b></div><div className="score-line"><span>Outfit composition</span><b>{scoreBreakdown.composition}/20</b></div><div className="score-line"><span>Creativity</span><b>{scoreBreakdown.creativity}/15</b></div><div className="score-line"><span>Remix adaptation</span><b>{scoreBreakdown.remix}/20</b></div><div className="coin-earned"><Coins size={17}/> +{Math.max(10,Math.round(score/5))} STYLE COINS EARNED</div></div></div><div className="reveal-actions"><button className="outline-button" onClick={()=>setScreen('home')}>BACK TO HOME</button><button className="primary" onClick={start}>PLAY AGAIN <ArrowRight size={17}/></button></div></section>}
     <footer><span>STYLESHOCK! © 2026</span><span>CREATE BOLDLY. PLAY KINDLY.</span><span>PROTOTYPE 0.1</span></footer>
   </main>
 }
